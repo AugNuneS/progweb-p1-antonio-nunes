@@ -28,7 +28,7 @@ async function carregarTutores() {
 
 async function salvarTutor(dados) {
   const { editandoId } = tutores.get();
-  aviso.limpar();
+  aviso.info('Salvando tutor…');
   tutores.set({ salvando: true });
   try {
     if (editandoId) await tutorService.atualizar(editandoId, dados);
@@ -104,7 +104,7 @@ async function carregarPets() {
 
 async function salvarPet(dados) {
   const { editandoId } = pets.get();
-  aviso.limpar();
+  aviso.info('Salvando pet…');
   pets.set({ salvando: true });
   try {
     if (editandoId) await petService.atualizar(editandoId, dados);
