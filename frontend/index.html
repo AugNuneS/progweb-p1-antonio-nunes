@@ -19,14 +19,15 @@
   </header>
 
   <main class="container">
-    <div id="aviso" class="alert d-none" role="status" aria-live="polite"></div>
+    <!-- A região fica sempre na página (vazia, sem display:none) para o leitor de tela anunciar cada aviso. -->
+    <div id="aviso" role="status" aria-live="polite"></div>
 
     <!-- ===================== TUTORES ===================== -->
     <section class="row g-4 mb-5" aria-labelledby="titulo-tutores">
       <div class="col-lg-4">
         <div class="card shadow-sm">
           <div class="card-header">
-            <h2 id="titulo-tutores" class="h5 mb-0">Tutores</h2>
+            <h2 id="titulo-tutores" class="h5 mb-0" tabindex="-1">Tutores</h2>
           </div>
           <form id="form-tutor" class="card-body" novalidate>
             <div class="mb-3">
@@ -92,7 +93,7 @@
       <div class="col-lg-4">
         <div class="card shadow-sm">
           <div class="card-header">
-            <h2 id="titulo-pets" class="h5 mb-0">Pets</h2>
+            <h2 id="titulo-pets" class="h5 mb-0" tabindex="-1">Pets</h2>
           </div>
           <form id="form-pet" class="card-body" novalidate>
             <div class="mb-3">

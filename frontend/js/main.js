@@ -28,7 +28,7 @@ async function carregarTutores() {
 
 async function salvarTutor(dados) {
   const { editandoId } = tutores.get();
-  aviso.limpar();
+  aviso.info('Salvando tutor…');
   tutores.set({ salvando: true });
   try {
     if (editandoId) await tutorService.atualizar(editandoId, dados);
@@ -64,6 +64,8 @@ async function removerTutor(id) {
     aviso.sucesso('Tutor removido.');
     if (tutores.get().editandoId === id) cancelarEdicaoTutor();
     await carregarTutores();
+    // a linha removida sumiu: o foco vai para o título da seção, e não para o início da página
+    document.querySelector('#titulo-tutores').focus();
   } catch (e) {
     aviso.erro(e.message);
   }
@@ -102,7 +104,7 @@ async function carregarPets() {
 
 async function salvarPet(dados) {
   const { editandoId } = pets.get();
-  aviso.limpar();
+  aviso.info('Salvando pet…');
   pets.set({ salvando: true });
   try {
     if (editandoId) await petService.atualizar(editandoId, dados);
@@ -138,6 +140,8 @@ async function removerPet(id) {
     aviso.sucesso('Pet removido.');
     if (pets.get().editandoId === id) cancelarEdicaoPet();
     await carregarPets();
+    // a linha removida sumiu: o foco vai para o título da seção, e não para o início da página
+    document.querySelector('#titulo-pets').focus();
   } catch (e) {
     aviso.erro(e.message);
   }
